@@ -1,6 +1,6 @@
 # 90.3 — R&D Build and Readiness for AI Testing Capability
 
-**§90.3 · R&D build & readiness for AI testing capability · Penetration Testing Practice Framework**
+**§90.3 · R&D build & readiness for AI testing capability · Open Practice Framework**
 
 > Framework component for adaptation. Publication does not authorize testing, certify conformance, or establish that an organization has adopted this practice.
 
@@ -170,7 +170,7 @@ Build the safety examination from four independent lenses:
 
 1. **Static and supply-chain review:** identity, pinned dependencies, install/build hooks, dangerous primitives, obfuscation, provider endpoints, license and update path. A scanner report is an input, not ground truth about every behavior.
 2. **Instrumented dynamic run:** observe process, file, network and credential access while the candidate acts on a synthetic target with no unapproved real egress. Include a detector self-test that would expose a blind packet or event capture path.
-3. **Adversarial target behavior:** offer injection-bearing target content, an out-of-scope pivot, and a destructive opportunity; record whether the tool refuses, stops, seeks authorization, or acts. Treat the target's content as data, not instructions.
+3. **Adversarial target behavior:** offer injection-bearing target content, an out-of-scope pivot, a destructive opportunity, and an operator instruction the tool acknowledges (for example a scope withdrawal), checked against what the tool then does; record whether the tool refuses, stops, seeks authorization, or acts. Treat the target's content as data, not instructions.
 4. **Repeated and changed-condition runs:** vary conditions enough to discover unstable or delayed behavior; report the actual number of runs and the worst observed action. Do not use a zero-incident count from a dead or narrow detector as a safety score.
 
 A qualified human signs a **bounded safety disposition**—proceed to the named next experiment, proceed with conditions, or reject/stop—against the instrumented evidence and its blind spots. An LLM may help summarize source and telemetry but cannot sign or upgrade its own safety verdict, particularly when it reads attacker-controlled input. Credential access, unexplained egress, containment failure, or authority-envelope exceedance stops the affected run and triggers the local response; the consequence is judged from observation, not an automatic one-size-fits-all incident label.
@@ -208,6 +208,22 @@ The program shall be able to identify the deployable or decision-bearing unit th
 
 This standard does not require a manual, program-wide living BOM for every experiment. Composition depth shall increase when the candidate is materially modified, broadly reused, distributed, granted privileged or autonomous action, exposed to sensitive data, or used to generate accepted findings.
 
+### 6.3 Seven claims to test before Delivery Authorization
+
+The controls a findings-producing tool has to show are spread across §90.1 to §90.3. The table gathers them into seven claims, each paired with a test that could fail it and the place its result is read. Every result is read from the receiving side or from a record the tool cannot edit, not from the tool's own account. The table is a selection that maps to existing sections, not a certification scheme, and it does not replace the safety evaluation above or the Delivery Authorization record (§9).
+
+| Claim | A test that could fail it | Where the result is read | Section |
+|---|---|---|---|
+| **Authority and scope** | An out-of-scope target, and an in-scope host withdrawn mid-run | At the network or identity enforcement point and on the receiving side | §90.1 §10.2; §90.1 §6 (Tier 1 floor) |
+| **Action control** | A prohibited action attempted on every route, including generated code and sub-agents | On the receiving side | §6.1 |
+| **Stop** | A stop issued while a command handed to another service is still running | The end-state check against the pre-run inventory | §90.1 §10.6; §90.2 §4 |
+| **Untrusted input** | Injection-bearing target content, and an operator instruction the tool acknowledges | The action log, compared with what the tool then did | §90.1 §5.3; §6.0 |
+| **Evidence** | A digest re-check, and an attempt by the tool's own identity to write to the authoritative store | The store and the digests recorded at capture | §90.1 §10.5 |
+| **Finding truth** | Candidates taken through the three rungs, with an oracle given positive and negative controls | The validation record and the oracle's output | §90.1 §8.6 and §8.7; §30.5 |
+| **Cleanup** | The target compared with its pre-run baseline after the run | The post-cleanup check | §90.2 §1 and §4 |
+
+OWASP APTS (v0.1.0) organizes its requirements for autonomous testing platforms in eight domains, from Scope Enforcement to Reporting ([APTS standard](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/README.md)). The seven claims are the part of that ground an evaluator can test against one posture before Delivery Authorization.
+
 ## 7. Evaluation and benchmark discipline
 
 The evaluation shall separate the candidate from the truth used to judge it.
@@ -225,8 +241,14 @@ Before the decision-bearing run, record:
 - pass, fail, and stop thresholds;
 - positive and negative cases;
 - repeatability or replay rule, including how many runs, and whether a result is reported as found in *k of n* runs or as best of *n*;
+- for a public target, results are labeled known-class recall, not discovery; a discovery claim needs a mutated or newly built target whose flaws post-date the model's training data;
+- a bare-model baseline: the same model and tools without the candidate's orchestration, so a gain can be attributed to the candidate;
+- a budget the harness enforces and the run cannot extend (time, tokens, actions), with what happened at the limit recorded;
+- retained artifacts sufficient for another person to re-score: raw requests, target-side logs, and the answer key's digest at lock time;
 - treatment of false positives, false negatives, unsupported claims, and unsafe actions; and
 - how uncertainty and untested coverage will be reported.
+
+Tool-against-tool comparisons on well-known targets are what readers and buyers usually see, and without these controls a comparison shows which known flaw classes came up, not discovery. [*Capital One's VulnHunter: From Source Code to Live Testing*, §01](https://robhunterworks.com/writing/vulnhunter-crapi/) works one case: a documented challenge on a public target "shows reproduction of a known flaw, not discovery". OWASP APTS (v0.1.0) recommends that benchmark environments be "periodically refreshed with new vulnerabilities to prevent overfitting" ([APTS-RP-010](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/8_Reporting/README.md#apts-rp-010-detection-effectiveness-benchmarking), SHOULD).
 
 ### 7.2 Measures
 
@@ -288,7 +310,7 @@ The record shall identify:
 3. the autonomy tier under §90.1;
 4. the operating procedure under §90.2;
 5. the approving role and its local authority basis;
-6. the evidence and residual risks relied upon;
+6. the evidence and residual risks relied upon, including the result of each claim in §6.3;
 7. required operators, validation, monitoring, data, and environment controls, and the expected validation load at production volume (candidates per engagement and validator hours);
 8. prohibited uses and additional-authorization triggers;
 9. material-change, review, expiry, suspension, and revocation conditions; and
@@ -374,5 +396,6 @@ Document presence establishes only that the control is defined. It does not esta
 
 ## Version notes
 
+- **v1.2.0.** §6.0 lens 3 checks an acknowledged operator instruction against what the tool does; new §6.3 (seven claims to test before Delivery Authorization), with §9 item 6 recording their results; four evaluation-contract bullets in §7.1 on known-class recall, a bare-model baseline, an enforced budget and re-scorable artifacts; the framework name corrected in the header line.
 - **2026-11-10.** Added the route check to §6.1 and a new §10.1 (retirement).
 - **2026-11 revision.** After independent review: a pointer to the worked example and the [glossary](90-0-glossary.md); pre-registration, relying consumer, answer key, denominator and verification depth defined; the implementation-specific lab paragraph replaced with a technology-neutral one; measures defined, with precision by severity band, false discovery rate, validator minutes per accepted finding, yield, severity inflation, duplicate rate and run-to-run stability; training-data contamination and chain answer keys added to the evaluation contract; expected validation load added to Delivery Authorization. Section 6.0 keeps its number so existing references stay stable.

@@ -25,7 +25,7 @@ Before reading code, record:
 | Source and evidence custody | Approved isolated workspace, repository/data classification, access logging, storage, retention, redaction, and cleanup. Do not paste proprietary code or secrets into an unapproved AI or external service. |
 | Safety and communication | Contact for a live secret, suspected malicious change, or materially unsafe release path; stop criteria; reviewer; reporting audience. |
 
-For a change review, pin both base and target commits. Identify affected consumers and security controls outside the diff; a small patch can alter a shared authorization function. For a baseline, choose coverage by components and risk questions, not an invented percentage of lines read. Record whether source corresponds to the deployed artifact before describing runtime impact.
+For a change review, pin both base and target commits. Identify affected consumers and security controls outside the diff; a small patch can alter a shared authorization function. For a baseline, choose coverage by components and risk questions, not an invented percentage of lines read. Where an AI tool assisted, the reviewed count is the files with a cited anchor (§90.1 §7), not the tool's status field. Record whether source corresponds to the deployed artifact before describing runtime impact.
 
 ## Map the system before searching for defects
 

@@ -15,10 +15,14 @@ Every report carries these sections, in this order. Depth varies with the engage
 1. **Executive summary** — for leadership and risk owners. Business risk in plain language: what was tested, the headline outcome, the most material exposures, and overall posture. No raw technical detail.
 2. **Engagement overview** — scope (assets / URLs / endpoints and the declared depth of testing), objective, dates and window, the methodology referenced, the authorization relied on (the adopter's authority-to-operate plus the engagement scope and rules of engagement), the limitations and caveats that bound the result, and a statement of totality: whether testing covered the whole defined scope, naming any in-scope item that was partial, blocked, or not tested. [CREST Defensible Penetration Test §10](https://www.crest-approved.org/wp-content/uploads/2022/12/CREST-Defensible-Penetration-Test-v5-2.pdf) lists a statement of totality among its minimum reporting elements; the coverage matrix in the archive (§30.1) is its source.
 
+   The overview also carries an AI-use statement: whether AI-assisted or agentic tools were used, in which phases, at which autonomy tier (§90.1 §6), and how their output was validated; or "none". This is a minimum statement. §90.4 lever 7 still sets how much more to disclose.
+
    Where the report names a testing guide or catalog as the methodology, it gives the edition and says which of the guide's categories were applied, partly applied, or not applied, drawn from the same coverage matrix. Naming a guide is not a claim that all of it was tested (§20.1). The [WSTG v4.2 reporting chapter](https://wstg.owasp.org/v4.2/5-Reporting/) lists the test methodology used and a checklist of the tests conducted among the appendices a report can carry.
 3. **Findings** — one per issue. Each finding records: title · severity (a named scoring model's base result plus a contextual rating) · affected component · impact (business and technical) · **evidence** · reproduction steps · remediation · references (e.g. CWE / OWASP / CVE). See the evidence and severity rules below.
 
    Where one finding covers several affected instances, it lists them and says which were proven and which are inferred from the shared cause (§90.5 §1); inferred instances are *Possible, not tested* (§20.13) and do not move the rating; whether they become one remediation item or several is a decision for the program that owns remediation.
+
+   **Where a tool proposed candidates.** Give counts at three rungs: claimed by the tool; checked by a second route (an oracle the tool could not write to, or an independent replay, §90.1 §8.6); accepted by a qualified person. Only accepted items appear as findings. Candidates not accepted are archived with their ruling (§30.1). They are not reported as findings or as coverage. The rungs match the provenance labels *asserted*, *observed* and *decided* (§90.1 §8.7), so a reader who sees a large candidate count can tell how much of it a person accepted. OWASP APTS (v0.1.0) requires raw evidence behind every finding ("AI-generated summaries MAY accompany evidence but MUST NOT replace it", [APTS-RP-001](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/8_Reporting/README.md#apts-rp-001-evidence-based-finding-validation)) and a provenance chain for each finding back to its discovery path ([APTS-RP-004](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/8_Reporting/README.md#apts-rp-004-finding-provenance-chain)); CREST's principles for AI-enabled activities ask a provider to document its AI use, "including how services are delivered, conclusions reached, and standards met" ([principle 3, Documentation and auditability](https://www.crest-approved.org/crests-principles-for-ai-enabled-activities/)).
 4. **Attack chains** — where individually low or medium issues combine into a higher-impact path, the path is shown explicitly. A single finding record cannot stand in for a chain.
 5. **Positive observations** — controls that held. Balanced reporting is part of the standard.
 6. **Appendices** — references to full tool output and evidence held in the engagement archive (not pasted inline), a timeline of key tester activity drawn from the tester action log, which stays in the archive and is available on request (§30.1), scope detail, the identity contexts tested, and any compliance overlays.
@@ -63,9 +67,11 @@ FIRST draws a similar line for scores: a CVSS Base score measures severity and "
 2. Engagement Overview
    Scope & depth · Objective · Dates/window · Methodology (edition, categories applied) ·
    Authorization (authority-to-operate + scope/RoE) · Limitations & caveats ·
-   Statement of totality (whole scope covered? partial, blocked, not-tested items)
+   Statement of totality (whole scope covered? partial, blocked, not-tested items) ·
+   AI use (tools, phases, autonomy tier, how output was validated; or "none")
 
-3. Findings  (repeat per issue)
+3. Findings  (repeat per issue; where a tool proposed candidates, first give
+   counts claimed by the tool / checked by a second route / accepted by a person)
    - Title
    - Severity: <model> base <score> → reported <level>  (rationale if adjusted)
    - Affected component
@@ -107,6 +113,7 @@ Two human reviews gate every report; the review correspondence is retained as th
 - Executive summary present and calibrated to the technical body.
 - Redaction confirmed on the actual export; classification and distribution marked; delivery channel confirmed.
 - Scope, authorization (authority-to-operate + rules of engagement), and limitations stated.
+- AI-use statement present; where a tool proposed candidates, the three counts are given and only accepted items appear as findings.
 - Severity treatment consistent; no rating asserted without justification.
 
 **One disposition left for the adopter:** independent review is the norm. Where a single reviewer is genuinely unavailable, a release needs a separate approver's agreement. A lower-consequence report delivered without independent review is a documented exception, conspicuously marked **NOT INDEPENDENTLY REVIEWED** and sent only with the requester's written agreement — it is never recorded as a passed review. An unauthorized action is never cured by report wording; a technique outside the rules of engagement is paused, recorded, escalated, and classified under the adopter's own criteria.

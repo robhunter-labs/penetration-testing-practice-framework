@@ -1,6 +1,6 @@
 # Learning That Changes the Practice
 
-**§60.1 · Practice learning & continuous-improvement loop · Penetration Testing Practice Framework**
+**§60.1 · Practice learning & continuous-improvement loop · Open Practice Framework**
 
 > Framework component for adaptation. Publication does not authorize testing, certify conformance, or establish that an organization has adopted this practice.
 

@@ -25,7 +25,7 @@ An operator is qualified for a tool per that tool's operating procedure and the 
 
 ## Environment and egress
 
-Default to non-production, isolated, segmented environments. **Egress is default-deny with an allowlist at the enclave boundary, with telemetry**; egress points are named per tool in its procedure. A stop mechanism (kill switch) is available and verified for agentic tooling. Member-facing or production systems are out of scope for the capability itself and follow the enterprise's own lifecycle. A pre-production promotion of a sandboxed tool carries its own deconfliction notice.
+Default to non-production, isolated, segmented environments. **Egress is default-deny with an allowlist at the enclave boundary, with telemetry**; egress points are named per tool in its procedure. A stop mechanism (kill switch) is available and verified for agentic tooling. Production and customer- or user-facing systems are not a default target for the capability; production use is a scoped, authorized decision (see below). A pre-production promotion of a sandboxed tool carries its own deconfliction notice.
 
 ## Deconfliction
 
@@ -51,7 +51,7 @@ Engagement data is classified and handled per the adopter's data governance and 
 
 ## Pre-run readiness check
 
-Before a run, confirm each outcome is met or has a documented local equivalent: tool admitted for this version · operator authorized · environment isolated · egress default-deny with telemetry · stop mechanism verified (agentic) · secrets by reference only · deconfliction inventory current · incident path known. Answer each Yes / Not-applicable / Equivalent / No; a "No" is the signal to stop, not a note to carry.
+Before a run, confirm each outcome is met or has a documented local equivalent: tool admitted for this version · operator authorized · environment isolated · egress default-deny with telemetry · stop mechanism verified (agentic): a test stop was followed by an end-state check that found nothing still able to act, or listed what it found and cleared it · secrets by reference only · deconfliction inventory current · incident path known. Answer each Yes / Not-applicable / Equivalent / No; a "No" is the signal to stop, not a note to carry.
 
 ## Reader test before adoption
 

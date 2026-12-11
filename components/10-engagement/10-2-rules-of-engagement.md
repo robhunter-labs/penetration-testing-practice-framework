@@ -54,6 +54,8 @@ The scope should name the targets; this section binds the **operating conditions
 
 **Scope-change trigger:** A new asset, identity, technique, impact level, data class, or third-party boundary requires review against §00.3 and a revised scope/RoE decision before that part of testing proceeds. **Change approver and record path:** ____________. The tester cannot self-approve an expanded authority boundary.
 
+**Scope-withdrawal path:** how a host pulled mid-window is removed from every running tool, who confirms the removal, and from what record: ____________.
+
 **Proof without extraction (an option to select):** Where a target holds regulated or personal data, the parties may agree that access is shown without the data being viewed, copied, or kept. PTES describes this as proving "that the vault door was opened without taking any of the money", for example a screenshot of a database schema and file permissions, or a file listing with the contents unopened, as long as no personal data shows in the file names themselves ([PTES, Pre-engagement Interactions, "Disclosure of Sensitive Information"](https://pentest-standard.readthedocs.io/en/latest/preengagement_interactions.html#disclosure-of-sensitive-information), community mirror).
 
 If selected, record here:
@@ -73,7 +75,7 @@ Separate two questions that are often blurred:
 | Question | Record |
 |---|---|
 | Is an AI/LLM/agent system **the target**? If yes, which model-facing application, prompt surface, tool integration, data store, and downstream action are authorized? | |
-| Is AI or an agent used **by the testing team**? If yes, name the tool/version, role, data it can receive, autonomy/action boundary, human checkpoints, logging, and kill/stop mechanism. | |
+| Is AI or an agent used **by the testing team**? If yes, name the tool/version, role, data it can receive, autonomy/action boundary, human checkpoints, logging, and kill/stop mechanism, what it reaches (model calls, workers, handed-off work), and how the end state is confirmed. | |
 
 The presence of either kind of AI does not authorize the other. If testing-team AI can invoke tools or affect a live system, the team must decide its permitted actions, credentials, network/data egress, human approval points, and response to unexpected behavior before use. Treat generated observations as candidates for human evaluation under §20.1, not as accepted findings. The applicable AI components of the framework are extensions; this worksheet does not assert an already deployed agentic testing program.
 
@@ -146,7 +148,7 @@ An uncertain outcome should be checked before the action is retried, from the te
 |---|---|
 | Evidence format and protected storage location | |
 | Credential and sensitive-data handling, redaction, and transmission rules | |
-| Cleanup or ownership transfer for test accounts, created data, deployed artifacts, and temporary access | |
+| Cleanup or ownership transfer for test accounts, created data, deployed artifacts, and temporary access, planned before the window, with the undo for each change type, and verified after it against a baseline | |
 | Technical peer-review contact and finding-decision route | |
 | Severity scheme and local context/approval route | |
 | Status, draft/final report, and closing-readout cadence | |

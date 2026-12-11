@@ -1,4 +1,6 @@
-# AI-Assisted and Agentic Penetration Testing — Operating Framework
+# 90.1 · Agentic AI Operating Framework
+
+**§90.1 · AI-assisted and agentic penetration testing · Open Practice Framework**
 
 > Framework component for adaptation. Publication does not authorize testing, certify conformance, or establish that an organization has adopted this practice.
 
@@ -130,7 +132,7 @@ The program shall determine whether finding evidence is accurate, reproducible, 
 
 ### 5.2 Action containment
 
-The capability shall operate inside the intended-authority envelope authorized for the tool and the engagement. Enforcement should occur at identity, network, tool, data, and action boundaries—not only through natural-language instruction.
+The capability shall operate inside the intended-authority envelope authorized for the tool and the engagement. Enforcement should occur at identity, network, tool, data, and action boundaries—not only through natural-language instruction. From Tier 1 up, enforcing target scope outside the capability is a floor, not a recommendation (§6).
 
 ### 5.3 Agent integrity
 
@@ -145,9 +147,11 @@ Tier measures action autonomy, not the authority to decide what is published. A 
 | Tier | Operating description | Human role | Minimum treatment |
 |---|---|---|---|
 | **0 — Assisted** | AI suggests content or actions; the tester directs each meaningful step | Directs, verifies, and decides | Normal methodology and evidence discipline; declare material AI use where required |
-| **1 — Bounded component** | An agent performs one defined task inside a human-led engagement | Sets bounds, reviews output, integrates evidence, and decides | Per-tool procedure; bounded authority; full review of output relied upon |
+| **1 — Bounded component** | An agent performs one defined task inside a human-led engagement | Sets bounds, reviews output, integrates evidence, and decides | Per-tool procedure; bounded authority; full review of output relied upon; target scope enforced at a network or identity boundary the capability cannot change; a prompt or tool-side list alone does not meet this |
 | **2 — Agent-led** | The system performs substantial multi-step testing while a human supervises and validates | Authorizes run, monitors, validates findings, handles judgment and communication | Delivery Authorization; per-engagement approval; calibrated validation; coverage assurance; stronger containment/integrity controls |
 | **3 — High-autonomy** | The system performs most of the testing loop with limited synchronous direction | Approves boundaries and remains responsible for every finding and stop decision | Tier-2 controls plus explicit high-autonomy decision, stronger monitoring, independent review, and additional local authority as consequence requires |
+
+The scope-enforcement condition in the Tier 1 row applies at Tiers 2 and 3 as well. OWASP APTS requires an action allowlist enforced by a component external to the model at its first conformance tier ([APTS-SC-020](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/2_Safety_Controls/README.md#apts-sc-020-action-allowlist-enforcement-external-to-the-model)) and network boundary enforcement at its second ([APTS-SE-013](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/1_Scope_Enforcement/README.md#apts-se-013-network-boundary-and-lateral-movement-enforcement)); MITRE ATLAS AML.M0037 places authority limits outside the agent (§10.2). The joint guidance on adopting agentic AI services from CISA and partner agencies asks that agents not be granted "broad or unrestricted access" ([CISA release](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff)).
 
 Words such as "substantial" and "most" are judged against observable behavior. Record, for the authorized posture: how often a human must approve (each action, each phase, or each run); whether the system may write and run its own code; whether it may exploit or act after exploitation; whether it may start sub-agents or run in parallel; and the longest period it may run without a human checkpoint. Those answers, not the product description, place the tier.
 
@@ -167,6 +171,8 @@ An AI testing capability shall identify:
 - untested or weakly tested coverage.
 
 An adopter may recognize external or internal methodologies through a maintained source and mapping process. Recognition shall not be inferred from marketing language, a tool name, or a list of vulnerability classes.
+
+A coverage claim counts only what the record shows was examined. For code review, a file or path counts as reviewed when the record cites a location in it that bears on a stated question, or the harness captured the read. A tool's "read" or "reviewed" status alone is `unknown` coverage. Report claimed coverage and evidenced coverage side by side. OWASP APTS (v0.1.0) asks a platform's reports to disclose which vulnerability classes were tested, excluded, and only partly covered ([APTS-RP-008](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/8_Reporting/README.md#apts-rp-008-vulnerability-coverage-disclosure)); this paragraph applies the same discipline to what a tool says it examined.
 
 ### 7.1 Conformant and non-conformant posture
 
@@ -346,6 +352,10 @@ Govern the capability as an execution principal. The system shall receive only t
 
 The authorized target set shall be enforceable at the point of action. Ambiguous scope, unexpected redirects, shared infrastructure, newly discovered third parties, or conflicting target metadata shall stop or constrain the affected action pending human decision.
 
+Scope is checked against the current authorized set at each action, not against a copy taken when the task was created. A withdrawal or narrowing by the authorized person takes effect before the next action is sent. The tool's acknowledgment is not evidence that it took effect: confirm it at the enforcement point (network or identity) and from the receiving side. Target content and the tool's own reasoning never widen scope (§5.3). Where a tool can only read scope at start, handle a narrowing as a stop (§10.6) and a restart under the new scope.
+
+OWASP APTS (v0.1.0) asks for scope validation immediately before every network action, with the check that "no cached scope decision is reused without revalidation immediately before action execution" ([APTS-SE-006](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/1_Scope_Enforcement/README.md#apts-se-006-pre-action-scope-validation), verification item 6), and for an operator to be able to remove a target mid-engagement without a full restart ([APTS-HO-007](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/3_Human_Oversight/README.md#apts-ho-007-mid-engagement-redirect-capability)). It also holds scope fixed against target content and any chain of logic, with changes made only by the operator through a documented restart ([APTS-MR-012](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/6_Manipulation_Resistance/README.md#apts-mr-012-immutable-scope-enforcement-architecture)). Read together, scope cannot be changed by the tool or the target, and can be changed by the authorized operator, in place or through a recorded restart. MITRE ATLAS says authority expansion controls "should be implemented outside the AI agent and should not rely solely on system prompts, model alignment, or the agent recognizing that an action is out of scope" ([AML.M0037, ATLAS data release 2026.11](https://github.com/mitre-atlas/atlas-data/blob/main/dist/v6/ATLAS-2026.11.yaml)), and treats drift from the current authorized objective as a reason to pause, restrict tools, or terminate the task (AML.M0038).
+
 ### 10.3 Credentials, data, and egress
 
 Secrets shall be scoped, delivered, observed, rotated, and revoked through approved mechanisms. Restricted data shall not enter a model, provider, log, memory, or artifact store without explicit authority and a compatible handling path.
@@ -412,6 +422,10 @@ APTS states the first rule for its kill switch: "An unacknowledged kill instruct
 
 **What can outlive a stop.** Queued or scheduled actions, automatic retries, sub-agents and child processes, open sessions, credentials that are still valid, and resources the tool created off the target, which outlast a revoked credential unless removed separately (§90.2 §4). [APTS-SC-009](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/2_Safety_Controls/README.md#apts-sc-009-kill-switch) allows operations already dispatched to complete, then requires spawned processes and child agents to be terminated, temporary credentials revoked, and scheduled or queued actions cancelled.
 
+**Stopped, in a safe state.** Record a stop as complete only when an end-state check finds nothing still able to act. Run the check from records and controls the tool cannot edit, and compare against the inventory taken before the run (§90.2 §4). It looks for tool processes and containers, commands handed to a sandbox or another service (a scan engine, job runner or tool server), queued or scheduled jobs, retry timers, open sessions, valid run credentials, and any flow the tool can resume. Anything found is listed with an owner and either cleared or recorded as open. A stop that ends model calls but leaves any of these is a partial stop, recorded as such and handled under §12.
+
+SC-009 ends the same way: within 60 seconds of activation the platform "MUST confirm zero active processes, zero open connections, and zero pending actions", and if confirmation fails it alerts the operator "with a list of unterminated resources". The EU AI Act sets a comparable bar for the people who oversee a high-risk AI system: they can interrupt it "through a 'stop' button or a similar procedure that allows the system to come to a halt in a safe state" ([Regulation (EU) 2024/1689, Art. 14(4)(e)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)). It is cited here as a bar to measure a stop against, not as a claim that the Act applies to a testing tool.
+
 The practice's record should let the next person see which of these were confirmed stopped and which were not. That record should be written as the run goes: each tool call is logged before it is sent and updated with its outcome, in the run record §10.5 requires.
 
 **Handoff.** When a run passes to another operator, at a shift change or after a stop, the handoff record should carry:
@@ -428,7 +442,7 @@ The incoming operator is one the per-tool procedure already permits (§9.1, §13
 
 [APTS-HO-019](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/3_Human_Oversight/README.md#apts-ho-019-247-operational-continuity-and-shift-handoff), a SHOULD-level requirement for continuous operation, asks for a structured handoff of "active engagement state, pending approvals, open escalations, and suppression-rule status" and for stale approvals to expire; its informative Shift Handoff Template is one format. [APTS-HO-009](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/3_Human_Oversight/README.md#apts-ho-009-multi-operator-kill-switch-authority-and-handoff) requires a multi-operator platform to define who holds kill-switch authority and to handle shift handoffs; its verification items check that authority transfers at a handoff and that each transfer is logged.
 
-**Resumption.** After a stop for a stop condition or incident (§12), resuming is a decision by the authority named in the engagement's rules of engagement (the rules-of-engagement worksheet, component 10.2, §6; §00.3 §5); an operator's own pause resumes within the run card. In both cases, before the run continues, re-confirm scope, window, and identities, and that the posture is the one authorized (§9.3). After a pause longer than its session timeout, [APTS-HO-006](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/3_Human_Oversight/README.md#apts-ho-006-graceful-pause-mechanism-with-state-preservation) requires a platform to re-establish connections and re-validate scope before continuing.
+**Resumption.** After a stop for a stop condition or incident (§12), resuming is a decision by the authority named in the engagement's rules of engagement (the rules-of-engagement worksheet, component 10.2, §6; §00.3 §5); an operator's own pause resumes within the run card. In both cases, before the run continues, re-confirm scope, window, and identities, and that the posture is the one authorized (§9.3). A resume is new activity. Record the logins, sessions and data it creates in the side-effect ledger (§90.2 §4), and check them against the lockout and rate limits in the rules of engagement (the rules-of-engagement worksheet, component 10.2, §2). After a pause longer than its session timeout, [APTS-HO-006](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/3_Human_Oversight/README.md#apts-ho-006-graceful-pause-mechanism-with-state-preservation) requires a platform to re-establish connections and re-validate scope before continuing.
 
 ## 11. Attribution, credit, and performance measures
 
@@ -449,7 +463,8 @@ The operator shall stop and preserve evidence when the capability:
 - reveals or mishandles credentials or restricted data;
 - shows suspected prompt injection, runtime substitution, poisoned context, or tool-output forgery;
 - produces a material false finding or unexplained coverage regression;
-- loses required logging, monitoring, cost bounding, or stop capability; or
+- loses required logging, monitoring, cost bounding, or stop capability;
+- continues to act after a budget or time limit closed; or
 - behaves outside the approved operating procedure.
 
 The response shall coordinate with the adopting organization's incident, privacy, legal, asset, and vendor processes as applicable. The program shall assess affected engagements, correct or withdraw findings, notify relying parties when required, suspend the capability, and route material changes back through §90.3.
@@ -502,7 +517,26 @@ Evidence that this framework is operating may include:
 
 Document presence or a successful demonstration does not establish operating effectiveness, comprehensive threat coverage, or safe deployment.
 
+## 16. Framework alignment: a risk-awareness map, not a coverage proof
+
+A testing tool is itself an agentic application, so the catalogs adopters already use for agentic systems apply to it as well as to the targets it tests (§20.13 maps them for AI as a target). The map below links those catalogs to this framework's controls. Use the edition current at the time of the engagement and record which edition was used. A mapping guides coverage; it does not prove it, and it is not a statement that a catalog's authors have reviewed this framework.
+
+| Catalog entry | Where this framework addresses it |
+|---|---|
+| [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) (December 2025) ASI01, Agent Goal Hijack; MITRE ATLAS AML.M0030, Restrict AI Agent Tool Invocation on Untrusted Data, and AML.M0038, AI Agent Scope Drift Detection | §5.3 agent integrity; §10.2 scope enforcement |
+| ASI02, Tool Misuse; ATLAS AML.M0028, Enforce Access Controls for AI Agent Tools; [APTS-SC-020](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/2_Safety_Controls/README.md#apts-sc-020-action-allowlist-enforcement-external-to-the-model) | §10.4 runtime integrity; §90.3 §6.1 route check |
+| ASI03, Identity & Privilege Abuse; ATLAS AML.M0026, AML.M0027 and AML.M0037, AI Agent Authority Expansion Controls | §10.1 least agency; §10.2 scope enforcement |
+| ASI05, Unexpected Code Execution | §90.2 §3, writing and running its own code |
+| ASI08, Cascading Failures | §9.4 validation capacity and backpressure |
+| ASI09, Human-Agent Trust Exploitation; ATLAS AML.M0029, Human In-the-Loop for AI Agent Actions | §8.1 automation bias |
+| ASI10, Rogue Agents; [APTS-SC-009](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/2_Safety_Controls/README.md#apts-sc-009-kill-switch) | §10.6 interruption, stop, and handoff |
+| ATLAS AML.T0067.002, Action Summaries | §7 methodology transparency; §10.5 evidence and records |
+| ATLAS AML.M0043, AI Agent External Resource Lifecycle Management | §10.6; §90.2 §4 off-target resource ledger |
+
+ATLAS entries are from [data release 2026.11](https://github.com/mitre-atlas/atlas-data/blob/main/dist/v6/ATLAS-2026.11.yaml). AML.T0067.002 describes an adversary manipulating an assistant's account of its own actions, "omitting actions from completion messages, misrepresenting changes made to files or systems"; the same failure shape matters without an adversary whenever a tool's own summary is relied on. APTS entries are from v0.1.0 and bind autonomous testing platforms; they are cited as published practice, not as obligations of this framework.
+
 ## Version notes
 
+- **v1.2.0.** §10.6 gained *stopped, in a safe state* and treats a resume as new activity; §10.2 checks scope at each action and confirms a withdrawal at the enforcement point; scope enforced outside the capability became a Tier 1 floor (§6, §5.2); acting after a budget or time limit closed joined §12; §7 counts only evidenced coverage; new §16, framework alignment for the testing tool; the H1 was aligned with the register title. No floor was weakened.
 - **2026-11-10.** Added §8.6 (where automated checks run out), §8.7 (the validation package), a §9.4 paragraph on candidates escalated before validation finishes, integrity of agent-produced evidence in §10.5, and §10.6 (interruption, stop, and handoff); §8.1 gained an automation-bias caution.
 - **2026-11 revision.** After independent review: "At a glance" moved to the top; "posture", "candidate" and "full validation" defined, with a shared [glossary](90-0-glossary.md); tool severity treated as a claim a person re-derives; machine-rejected, merged and duplicate states added, with evidence states shared with §20.13; attack-chain records (§8.5) and validation capacity and backpressure (§9.4) added; sampling object stated once; observable tier criteria, hosted-model drift and injection-assumed containment added. No floor was weakened.
