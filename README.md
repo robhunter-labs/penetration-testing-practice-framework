@@ -14,7 +14,7 @@ Three ways in, each about five minutes:
 |---|---|---|
 | See it work end to end | [The synthetic API walkthrough](examples/api-engagement/README.md) | Authority, scope, method, evidence, review, reporting and retest in one paper example (no real test was run) |
 | Find the part for your problem | [The component register](COMPONENTS.md#components) | Every component's job, type, status and direct path |
-| Cite or pin a version | [The v1.1.0 release](https://github.com/robhunter-labs/penetration-testing-practice-framework/releases/tag/v1.1.0) | A fixed snapshot with stable section identifiers |
+| Cite or pin a version | [The v1.2.0 release](https://github.com/robhunter-labs/penetration-testing-practice-framework/releases/tag/v1.2.0) | A fixed snapshot with stable section identifiers |
 
 A few published components are still drafts, labelled where they appear and in the register's Status column. [20.14](components/20-methods/20-14-tactical-checklists-catalogue.md) is catalog-only: no checklists are distributed.
 
