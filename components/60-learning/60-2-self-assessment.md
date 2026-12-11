@@ -1,6 +1,6 @@
 # Practice Self-Assessment and Internal Review
 
-**§60.2 · Practice self-assessment & internal review · Penetration Testing Practice Framework**
+**§60.2 · Practice self-assessment & internal review · Open Practice Framework**
 
 > Framework component for adaptation. Publication does not authorize testing, certify conformance, or establish that an organization has adopted this practice.
 

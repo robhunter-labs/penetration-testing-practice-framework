@@ -20,7 +20,7 @@ Organize by engagement, then by record class. The adopter chooses the folder sch
 |---|---|
 | Scoping | Signed scope, scope-change requests (date + approver), intake reference, out-of-scope items with rationale |
 | Architecture & onboarding | Target architecture, auth model, **test-account provisioning record** (names/roles/requestor/date — never credentials in cleartext; point to the secret store), environment spec |
-| Test plan & methodology | Tailored plan (applied/skipped + why), methodology referenced, **coverage matrix** (section → tested? → evidence ref); for a control assessment: in-scope control, method subset applied + why, and efficacy outcome (held or bypassed, with evidence) |
+| Test plan & methodology | Tailored plan (applied/skipped + why), methodology referenced, **coverage matrix** (section → tested? → evidence ref → evidence of examination: a cited anchor or a captured read, not a tool's status field); for a control assessment: in-scope control, method subset applied + why, and efficacy outcome (held or bypassed, with evidence) |
 | Tool configuration | Scope/session config notes, custom payloads/wordlists (or versioned reference), tool versions, authenticated-session capture method |
 | Captured project files | The proxy/tooling project file(s) — see *Sensitive material and secrets* below |
 | Tool output & logs | Scan output (machine + human readable), raw DAST, script logs with timestamps, packet captures (unintended third-party data redacted), all raw output that informs a finding |

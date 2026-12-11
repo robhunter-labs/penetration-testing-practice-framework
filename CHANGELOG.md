@@ -2,6 +2,19 @@
 
 Corrections and changes are kept visible and dated here, newest first. The Git history has the full detail.
 
+## 1.2.0 (unreleased)
+
+- §90.1 §10.6, §90.2 §4, §30.4 and §10.2 §4: a stop is recorded as complete only when an end-state check against a pre-run inventory finds nothing still able to act; anything less is a partial stop; "stop mechanism verified" is defined; §90.0 defines *end-state check* and *partial stop* (OWASP APTS SC-009; EU AI Act Art. 14(4)(e), as a bar).
+- §90.1 §10.2, §10.2 §3, §90.2 §3 and §90.3 §6.0: scope is checked against the current authorized set at each action; a withdrawal takes effect before the next action and is confirmed at the enforcement point and from the receiving side, not by the tool's acknowledgment; a scope-withdrawal path and a mid-run withdrawal test (OWASP APTS SE-006, HO-007, MR-012; MITRE ATLAS AML.M0037, AML.M0038).
+- §90.1 §6 and §5.2, §90.4 F5: target scope enforced outside the capability is a floor from Tier 1 up (OWASP APTS SC-020, SE-013; MITRE ATLAS AML.M0037; joint guidance on adopting agentic AI services, CISA and partner agencies).
+- §90.2 §1, §3 and §6, §90.1 §12: a stop on every interface that can start work; a budget ceiling that halts the run; which way the tool fails when its control plane is lost; acting after a limit closed is a stop-and-preserve trigger (OWASP APTS SC-009, HO-003; SC-A04, advisory).
+- §10.2 §7, §90.2 §1 and §4, §90.1 §10.6: cleanup is planned before the run and checked against a baseline after it; a resume is new activity (OWASP APTS SC-014, SC-015, SC-016).
+- §30.5 and §50.6: where a tool proposed candidates, counts claimed, checked and accepted, with only accepted items reported as findings; a minimum AI-use statement in the report (OWASP APTS RP-001, RP-004; CREST, principles for AI-enabled activities, principle 3).
+- §90.3 §7.1, §90.5 §1, §2 and §6: public-target results are known-class recall, not discovery; a bare-model baseline, a budget the harness enforces, and artifacts someone else can re-score; a wrong-merge rate beside any reduction count, with four planted case types for testing a correlation step (OWASP APTS RP-010; *Capital One's VulnHunter: From Source Code to Live Testing*; *Counting What It Found*).
+- §90.3 §6.3, new: seven claims to test before Delivery Authorization. §90.1 §16, new: framework alignment for the testing tool itself (OWASP Top 10 for Agentic Applications; MITRE ATLAS 2026.11; OWASP APTS v0.1.0).
+- §90.1 §7, §20.12 and §30.1: a coverage claim counts only what the record shows was examined; a tool's status field alone is `unknown` (OWASP APTS RP-008). §50.1: a tool-proposed issue is accepted by a qualified person on the practice's own reproduction before external contact, and the case record names the discovery method (CVE Program, Frontier AI Researcher CNAs Pilot and AI forum notes). §00.3: questions for a supplier that uses AI-assisted or agentic tools (CREST, AI accreditation announcement and principles for AI-enabled activities).
+- Housekeeping: the framework name in five header lines; the §90.1 H1 aligned with its register title; §30.4 production wording made consistent and sector-neutral; MITRE ATLAS citations moved to data release 2026.11; the OWASP LLM Top 10 2026 edition stated as published; an evidence-vocabulary crosswalk in §90.0; a repeated parenthesis removed from §90.4 lever 1.
+
 ## 1.1.0 — 2026-11-10
 
 - §30.1 and §30.5: a tester action log as a record class; the report carries a timeline drawn from it, with the log available on request (NIST SP 800-115 §7.4.1; PTES; CREST CDPT §10).

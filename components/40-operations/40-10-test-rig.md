@@ -1,6 +1,6 @@
 # Managed-Device Test Rig: Choose and Operate the Right Layer
 
-**§40.10 · Managed-device test rig · Penetration Testing Practice Framework**
+**§40.10 · Managed-device test rig · Open Practice Framework**
 
 > Framework component for adaptation. Publication does not authorize testing, certify conformance, or establish that an organization has adopted this practice.
 

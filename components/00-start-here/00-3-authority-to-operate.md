@@ -118,6 +118,10 @@ Supplier selection runs through the adopter's procurement process; the guide's P
 
 A supplier's accreditation or signed code of conduct is evidence the adopter may weigh at selection, under its own criteria. It does not stand in for the engagement record. Evaluating whether the arrangement is working belongs with the effectiveness prompt in §40.9 §10.
 
+Where the supplier uses AI-assisted or agentic tools, ask for: the AI-use statement (§30.5); the autonomy tier and the stop path; how candidates become findings (the three rungs, §30.5); where prompts, outputs and client data go, including any training use; and which third-party model providers are involved. An accreditation, such as CREST's AI-enabled testing annex, is evidence to weigh, not a substitute for these answers.
+
+CREST has [launched an accreditation route for AI-enabled services](https://www.crest-approved.org/crest-launches-new-ai-accreditation/): *Company General Requirements* (Domain 7, Responsible AI Use) and the *Penetration Testing Accreditation Standard* (Annex B, AI-Enabled Penetration Testing). Their requirement text is distributed through CREST's application route and is not cited here; the scheme is named as one external route, not endorsed. CREST's [principles for AI-enabled activities](https://www.crest-approved.org/crests-principles-for-ai-enabled-activities/) cover the same ground from the supplier's side, among them transparency of use (2), documentation and auditability (3), data handling, sovereignty and client control (5), and supply chain assurance (8).
+
 ## Adoption and interfaces
 
 To use this component, fill the authority-basis table with local evidence, write the program envelope, bind an engagement authorization and RoE, name consequence owners and stop authority, and test the verification route before a live exercise. Then check that the actual method (§20.1 and applicable domain guide), scoping documents (§10.1–10.4), credential and OpSec guides (§30.3–30.4), records guide (§30.1), and disclosure process (§50.1) neither assume more permission nor omit a necessary restriction.

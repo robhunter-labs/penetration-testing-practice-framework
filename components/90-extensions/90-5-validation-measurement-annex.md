@@ -41,6 +41,8 @@ The two errors are not equal. A false merge hides a real issue behind another's 
 - Make each merge and each grouping reversible.
 - Reopen a random sample of merges with the §4 method: a step tuned only to shrink the queue lowers the count whether its merges are right or wrong.
 
+A reduction count ("240 candidates became 96") travels with the wrong-merge rate from that sample (§2); reported alone, it rewards over-merging. One way to test a correlation step before trusting it is with planted cases of four kinds, set out as a test design in [*Counting What It Found*, §05](https://robhunterworks.com/writing/counting-what-it-found/): duplicates (one issue at one location, reported in different words or by different tools), siblings (the same root cause at different locations), look-alikes (the same symptom from different root causes), and noncomposing links (real issues that do not chain into a working path, next to a set that does).
+
 State 3 (§90.1 §8.4) is for merges; a grouped candidate keeps its own state and a link to the unique issue. OWASP APTS (v0.1.0) asks for a similar balance where findings are delivered downstream: deduplication policies documented to prevent duplicate ticket storms "while preserving distinct finding instances" ([APTS-RP-015](https://github.com/OWASP/APTS/blob/0c2b7d05371bcbb006aa5d3799c820f6944d65df/standard/8_Reporting/README.md#apts-rp-015-downstream-finding-pipeline-integrity), SHOULD).
 
 ## 2. Measures
@@ -52,6 +54,7 @@ State 3 (§90.1 §8.4) is for merges; a grouped candidate keeps its own state an
 | **False discovery rate** | Candidates validated as not real | Candidates validated | After validation | Equals 1 − precision. Used instead of a false-positive rate, which needs a set of true negatives that testing rarely has. |
 | **Severity inflation** | Candidates whose tool severity is higher than validated severity | Candidates validated as real | After validation | Also report the reverse (understatement). A high rate shrinks the real high-consequence queue and can mislead sampling eligibility. |
 | **Duplicate rate** | Candidates merged into another | Candidates | At deduplication | Counts merges only (§1). A merge must not remove a step a chain depends on (§90.1 §8.5). |
+| **Wrong-merge rate** | Merges reversed on review | Merges reviewed (random sample, §4) | At deduplication | Report beside any reduction count; a reduction claim without it is not reported. |
 | **Validator minutes per accepted finding** | Validator time | Accepted findings | Per engagement | The core burden measure. Also report per triage band. |
 | **Time to validate** (per triage band) | Elapsed time from candidate emitted to validation decision | — (report median and maximum per band) | Per candidate | Pairs with queue age; long times at the top band are the first sign capacity is short. |
 | **Queue age** (per triage band) | Age of each unvalidated candidate | — | Continuously | Report the maximum and median against the declared maximum age (§90.1 §9.4). |
@@ -113,6 +116,8 @@ These numbers are invented to show the arithmetic. They are not a benchmark.
 
 For each reported measure, state: the posture and its configuration digest; the stratum; the unit and denominator; the period; the answer-key status (`living`, `stale` or `unknown`); and the number of runs. A rate without these is an anecdote.
 
+For a claim made outside the practice, also state target provenance (public, mutated, or new), the baseline, the budget, and the pre-registration reference (§90.3 §7.1).
+
 ## 7. Noise classes behind the rates
 
 Many candidates were never new, never the target's doing, or never anyone's to fix. They move yield, duplicate rate and validator minutes, and each class has a trap: a way a filter can hide a real finding. Record the class on the candidate's suppressed or merged record (§90.1 §8.4, states 2 and 3), so discards can be audited by class with the §4 method and the measures in §2 read against them. The seven classes below are a working selection, ordered from well understood to open as of this draft. In the last column, a measure is moved if the noise goes unfiltered; *(trap)* marks one moved if the filter is wrong.
@@ -146,6 +151,7 @@ This annex reports no result from such a comparison; the measure is defined here
 
 ## Version notes
 
+- **v1.2.0.** Draft v0.2 additions. §1: a reduction count travels with the wrong-merge rate, and four planted case types for testing a correlation step. §2: a wrong-merge rate measure. §6: a claim made outside the practice states target provenance, baseline, budget and pre-registration reference.
 - **2026-11-10, Draft v0.2 additions.** §1: merge against group, and which one the duplicate rate counts. §2: a "could not assess" result is `unknown`, with a reason, and stays out of rate numerators and denominators. §5: wording of the worked illustration aligned with §1 (numbers unchanged). New §8: comparing reviewer burden on matched cases.
 - **2026-11-08, Draft v0.2.** Added §7, noise classes behind the rates, with the measure each one moves.
 - **2026-11 — Draft v0.1, new.** First draft, written after independent review found that §90.1, §90.3 and §90.4 named the right measures but did not define them.

@@ -38,6 +38,7 @@ Summary ID / version: {id · v}                Source records referenced: {engag
    | Findings by severity | {Critical/High/Medium/Low/Info counts} | {finding record · date} | {as-of note} |
    | Remediation status | {n remediated · n open within target · n accepted/deferred} | {finding record · date} | {targets owned by {owner}} |
    | Retest status | {performed? outcome} | {retest record · date} | {scope of retest} |
+   | Where AI tools were used: candidates claimed by the tool · checked by a second route · accepted by a qualified person | {n · n · n} | {finding record · date} | {only accepted items are findings (§30.5)} |
    Overall posture: {1–2 plain-language sentences, calibrated to the counts}
 
 4. HOW THE CONTROL OPERATES

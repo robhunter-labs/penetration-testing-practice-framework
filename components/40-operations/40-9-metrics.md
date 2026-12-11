@@ -1,6 +1,6 @@
 # Program Measurement Guide
 
-**§40.9 · Program measurement guide · Penetration Testing Practice Framework**
+**§40.9 · Program measurement guide · Open Practice Framework**
 
 > Framework component for adaptation. Publication does not authorize testing, certify conformance, or establish that an organization has adopted this practice.
 
